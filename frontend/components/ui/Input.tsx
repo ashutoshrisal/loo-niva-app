@@ -26,7 +26,7 @@ export default function Input({ label, type, ...props }: InputProps) {
         <input
           {...props}
           type={isPassword ? (showPassword ? "text" : "password") : type}
-          className="w-full rounded-2xl border border-gray-300 pl-12 pr-12 py-3 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+className="w-full rounded-2xl border border-slate-300 pl-12 pr-12 py-3 focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue outline-none transition"
         />
 
         {/* Password Toggle */}

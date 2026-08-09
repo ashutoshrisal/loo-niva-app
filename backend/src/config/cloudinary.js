@@ -9,6 +9,21 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
+// Validate Cloudinary configuration at startup so missing credentials on the
+// hosting platform (e.g. Render) are surfaced immediately instead of failing
+// later as a generic 500 on upload. Never log the secret values themselves.
+if (
+  !process.env.CLOUDINARY_CLOUD_NAME ||
+  !process.env.CLOUDINARY_API_KEY ||
+  !process.env.CLOUDINARY_API_SECRET
+) {
+  console.error(
+    '[Cloudinary] INCOMPLETE CONFIGURATION: CLOUDINARY_CLOUD_NAME, ' +
+    'CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET must all be set in the ' +
+    'environment (Render Service -> Environment). Uploads will fail until set.'
+  );
+}
+
 // Restrict uploads to safe, expected file types & a sane size limit.
 const ALLOWED_MIME = [
   'image/jpeg', 'image/png', 'image/webp', 'image/gif',

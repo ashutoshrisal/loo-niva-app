@@ -49,7 +49,7 @@ export default function CalendarPage() {
 
         {/* Hero */}
 
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-500 p-10 text-white shadow-xl">
+<div className="hero-gradient p-10">
 
           <div className="absolute right-0 top-0 h-48 w-48 rounded-full bg-white/10 blur-3xl" />
           <div className="absolute bottom-0 left-0 h-40 w-40 rounded-full bg-white/10 blur-3xl" />
@@ -126,9 +126,9 @@ export default function CalendarPage() {
 
           <div className="card flex items-center gap-4">
 
-            <div className="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center">
+<div className="w-12 h-12 rounded-xl bg-brand-blue-soft flex items-center justify-center">
 
-              <CalendarDays className="text-blue-600" />
+              <CalendarDays className="text-brand-blue" />
 
             </div>
 

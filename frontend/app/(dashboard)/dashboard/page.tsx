@@ -108,7 +108,7 @@ export default function DashboardPage() {
 
         {/* HERO */}
 
-        <div className="rounded-3xl overflow-hidden bg-gradient-to-r from-blue-700 via-blue-600 to-green-600 text-white p-8 shadow-xl">
+<div className="hero-gradient p-8">
 
           <div className="flex flex-col xl:flex-row justify-between items-center gap-10">
 

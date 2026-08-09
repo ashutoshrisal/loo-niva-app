@@ -1,19 +1,15 @@
-# Task: Enhance Student Profile/Detail Page
+# SETTINGS VISIBILITY + GALLERY UPLOAD — TODO
 
-## Steps
+## Task 1 — Settings visibility
+1. [x] `backend/src/routes/settingsRoutes.js` — add `authorize('super_admin')` to `PUT /organization`.
+2. [x] `frontend/components/Sidebar.tsx` — Settings visible for all 4 roles.
+3. [x] `frontend/app/(dashboard)/settings/page.tsx` — show NGO/System cards only for super_admin; Account/Security for all.
 
-- [x] Inspect backend student model/controller/routes, DB schema, and frontend student pages
-- [x] Confirm plan with user
+## Task 2 — Gallery image upload
+4. [x] `frontend/app/(dashboard)/dashboard/gallery/page.tsx` — add device upload + preview + validation, reuse POST /api/upload (Cloudinary).
 
-### Implementation
-- [x] Backend: modify `backend/src/models/studentModel.js` `getStudent()` to LEFT JOIN schools and return `school` name
-- [x] Frontend: expand `Student` interface with all real fields in `[id]/page.tsx`
-- [x] Frontend: add Back to Students button at top
-- [x] Frontend: organize info into Personal / Education / Guardian / Medical cards (existing design)
-- [x] Frontend: add loading, not-found (with Back), and error states
-
-### Follow-up
-- [x] Run `npx tsc --noEmit` in `frontend/` and fix only related errors
-- [ ] Verify list page, edit navigation, back navigation, real API data, mobile layout
-</content>
-
+## Verification
+5. [x] `npx tsc --noEmit` (passed, exit 0)
+6. [x] Manual role checks: Settings nav visible for all 4 roles; NGO/System cards gated to super_admin; backend PUT /settings/organization restricted to super_admin (403 for others).
+7. [x] Gallery: URL path preserved; device upload via POST /api/upload (Cloudinary) with preview, replace/remove, type & size validation; works in Capacitor via native file picker.
+8. [x] `git --no-pager diff --stat` + `git status --short`

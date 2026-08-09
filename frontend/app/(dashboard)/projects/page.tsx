@@ -54,7 +54,7 @@ useEffect(() => { load(); }, [search, category, status]);
     <>
       <Navbar title="Projects" />
       <div className="p-4 md:p-8 space-y-6">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-700 via-blue-600 to-cyan-500 p-8 text-white shadow-xl">
+<div className="hero-gradient p-8">
 
   <div className="absolute right-0 top-0 h-48 w-48 rounded-full bg-white/10 blur-3xl"></div>
 

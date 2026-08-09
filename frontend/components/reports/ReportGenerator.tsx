@@ -23,8 +23,8 @@ export default function ReportGenerator() {
 
       <div className="flex items-center gap-3 mb-8">
 
-        <div className="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center">
-          <Filter className="text-blue-600" />
+<div className="w-12 h-12 rounded-xl bg-brand-blue-soft flex items-center justify-center">
+          <Filter className="text-brand-blue" />
         </div>
 
         <div>
@@ -146,7 +146,7 @@ export default function ReportGenerator() {
 
           <button
             onClick={generateReport}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white rounded-xl py-3 font-semibold flex items-center justify-center gap-2 transition"
+className="w-full bg-brand-blue hover:bg-brand-blue-hover text-white rounded-xl py-3 font-semibold flex items-center justify-center gap-2 transition"
           >
             <FileText size={20} />
             Generate Report

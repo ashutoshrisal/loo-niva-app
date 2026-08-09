@@ -16,19 +16,19 @@ export default function StatCard({
   icon: Icon,
   accent = "blue",
 }: StatCardProps) {
-  const colors =
+const colors =
     accent === "blue"
       ? {
-          bg: "bg-blue-100",
-          icon: "text-blue-700",
-          border: "border-blue-100",
-          glow: "hover:shadow-blue-200",
+          bg: "bg-brand-blue/10 dark:bg-brand-blue/20",
+          icon: "text-brand-blue dark:text-blue-300",
+          border: "border-slate-200",
+          glow: "hover:shadow-[#1E3A8A]/10",
         }
       : {
-          bg: "bg-emerald-100",
-          icon: "text-emerald-700",
-          border: "border-emerald-100",
-          glow: "hover:shadow-emerald-200",
+          bg: "bg-brand-green/10 dark:bg-brand-green/20",
+          icon: "text-brand-green dark:text-emerald-300",
+          border: "border-slate-200",
+          glow: "hover:shadow-[#0F766E]/10",
         };
 
 return (
@@ -36,13 +36,14 @@ return (
       className={`
         group
         cursor-pointer
-        bg-white dark:bg-slate-900
+        bg-white dark:bg-slate-800/70
         rounded-2xl
         p-5
         border
         ${colors.border}
-        shadow-md
-        hover:shadow-2xl
+        dark:border-slate-700
+        shadow-card
+        hover:shadow-lg
         ${colors.glow}
         hover:-translate-y-1
         transition-all
@@ -71,11 +72,11 @@ return (
 
         <ArrowUpRight
           size={18}
-          className="text-gray-300 group-hover:text-gray-500 transition"
+          className="text-slate-300 dark:text-slate-600 group-hover:text-slate-500 transition"
         />
       </div>
 
-      <h2 className="text-3xl font-extrabold mt-4">
+      <h2 className="text-3xl font-extrabold mt-4 text-slate-800 dark:text-white">
 
         {typeof value === "number" ? (
           <CountUp
@@ -89,11 +90,11 @@ return (
 
       </h2>
 
-      <p className="text-gray-500 mt-1.5 font-medium">
+      <p className="text-slate-500 dark:text-slate-400 mt-1.5 font-medium">
         {label}
       </p>
 
-      <p className="text-sm text-emerald-600 mt-2.5 font-semibold">
+      <p className="text-sm text-[#0F766E] dark:text-emerald-400 mt-2.5 font-semibold">
         ↑ Updated today
       </p>
 

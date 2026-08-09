@@ -27,9 +27,9 @@ export default function RecentStudents({ students }: Props) {
           Recent Students
         </h2>
 
-        <Link
+<Link
           href="/lsp/students"
-          className="text-blue-600 flex items-center gap-2 hover:underline"
+          className="text-brand-blue flex items-center gap-2 hover:underline"
         >
           View All
           <ArrowRight size={16} />
@@ -80,10 +80,10 @@ export default function RecentStudents({ students }: Props) {
             </div>
 
             <span
-              className={`px-3 py-1 rounded-full text-xs font-semibold ${
+className={`px-3 py-1 rounded-full text-xs font-semibold ${
                 student.status === 'active'
-                  ? 'bg-green-100 text-green-700'
-                  : 'bg-red-100 text-red-700'
+                  ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400'
+                  : 'bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400'
               }`}
             >
               {student.status}

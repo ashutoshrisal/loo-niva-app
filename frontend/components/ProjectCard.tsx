@@ -29,21 +29,21 @@ export interface Project {
 }
 
 const CATEGORY_COLORS: Record<string, string> = {
-  education: 'bg-blue-50 text-blue-700',
-  child_protection: 'bg-purple-50 text-purple-700',
-  health: 'bg-rose-50 text-rose-700',
-  livelihood: 'bg-emerald-50 text-emerald-700',
+  education: 'bg-brand-blue-soft text-brand-blue',
+  child_protection: 'bg-brand-green-soft text-brand-green',
+  health: 'bg-brand-green-soft text-brand-green',
+  livelihood: 'bg-brand-blue-soft text-brand-blue',
   advocacy: 'bg-amber-50 text-amber-700',
-  emergency: 'bg-orange-50 text-orange-700',
-  other: 'bg-gray-100 text-gray-600',
+  emergency: 'bg-amber-50 text-amber-700',
+  other: 'bg-slate-100 text-slate-600',
 };
 
 const STATUS_COLORS: Record<string, string> = {
-  planning: 'bg-gray-100 text-gray-600',
-  active: 'bg-green-50 text-green-700',
-  on_hold: 'bg-amber-50 text-amber-700',
-  completed: 'bg-blue-50 text-blue-700',
-  cancelled: 'bg-red-50 text-red-600',
+  planning: 'bg-slate-100 text-slate-600',
+  active: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400',
+  on_hold: 'bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400',
+  completed: 'bg-brand-blue-soft text-brand-blue',
+  cancelled: 'bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400',
 };
 
 export default function ProjectCard({ project }: { project: Project }) {
@@ -108,9 +108,9 @@ export default function ProjectCard({ project }: { project: Project }) {
         cursor-pointer
         transition-all
         duration-300
-        hover:-translate-y-2
+hover:-translate-y-2
         hover:shadow-2xl
-        hover:border-blue-300
+        hover:border-brand-blue/40
       "
     >
       <div className="flex items-start justify-between mb-4">
@@ -127,7 +127,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         </span>
       </div>
 
-      <h3 className="text-lg font-bold text-gray-800 mb-2 leading-snug group-hover:text-blue-700 transition">
+<h3 className="text-lg font-bold text-gray-800 mb-2 leading-snug group-hover:text-brand-blue transition">
         {project.title}
       </h3>
 
@@ -172,7 +172,7 @@ export default function ProjectCard({ project }: { project: Project }) {
             e.stopPropagation();
             openDetails();
           }}
-          className="px-3 py-1.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700 text-xs font-semibold flex items-center gap-1"
+className="px-3 py-1.5 rounded-lg bg-brand-blue text-white hover:bg-brand-blue-hover text-xs font-semibold flex items-center gap-1"
         >
           <Eye size={14} />
           View
@@ -181,7 +181,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         {canEdit && (
           <button
             onClick={openEdit}
-            className="px-3 py-1.5 rounded-lg bg-green-600 text-white hover:bg-green-700 text-xs font-semibold flex items-center gap-1"
+            className="px-3 py-1.5 rounded-lg bg-brand-green text-white hover:bg-brand-green-hover text-xs font-semibold flex items-center gap-1"
           >
             <Pencil size={14} />
             Edit

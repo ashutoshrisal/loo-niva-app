@@ -20,24 +20,24 @@ export default function Navbar({ title }: { title?: string }) {
   const [open, setOpen] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
 
-  const notifications = [
+const notifications = [
     {
       id: 1,
       title: 'New report submitted',
       time: '2 min ago',
-      color: 'bg-blue-500',
+      color: 'bg-brand-blue',
     },
     {
       id: 2,
       title: 'Project updated',
       time: '15 min ago',
-      color: 'bg-green-500',
+      color: 'bg-brand-green',
     },
     {
       id: 3,
       title: 'New beneficiary added',
       time: '1 hour ago',
-      color: 'bg-orange-500',
+      color: 'bg-amber-500',
     },
   ];
 
@@ -87,7 +87,7 @@ export default function Navbar({ title }: { title?: string }) {
             <input
               type="text"
               placeholder="Search projects, reports, beneficiaries..."
-              className="w-full rounded-2xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800 py-3 pl-12 pr-4 outline-none focus:ring-2 focus:ring-blue-500 transition"
+className="w-full rounded-2xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800 py-3 pl-12 pr-4 outline-none focus:ring-2 focus:ring-brand-blue/30 transition"
             />
 
           </div>
@@ -141,7 +141,7 @@ export default function Navbar({ title }: { title?: string }) {
 
                 <Link
                   href="/reports"
-                  className="block text-center py-3 text-blue-600 font-semibold hover:bg-gray-50 dark:hover:bg-slate-800"
+className="block text-center py-3 text-brand-blue font-semibold hover:bg-gray-50 dark:hover:bg-slate-800"
                 >
                   View All
                 </Link>
@@ -166,7 +166,7 @@ export default function Navbar({ title }: { title?: string }) {
               className="flex items-center gap-3 rounded-2xl px-3 py-2 hover:bg-gray-100 dark:hover:bg-slate-800 transition"
             >
 
-              <div className="w-11 h-11 rounded-full bg-gradient-to-br from-blue-700 to-emerald-600 text-white flex items-center justify-center font-bold text-lg">
+<div className="w-11 h-11 rounded-full bg-gradient-to-br from-brand-blue to-brand-green text-white flex items-center justify-center font-bold text-lg">
                 {user?.name?.charAt(0) || '?'}
               </div>
 

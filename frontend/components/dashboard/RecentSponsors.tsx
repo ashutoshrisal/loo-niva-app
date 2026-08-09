@@ -26,9 +26,9 @@ export default function RecentSponsors({ sponsors }: Props) {
           Recent Sponsors
         </h2>
 
-        <Link
+<Link
           href="/lsp/sponsors"
-          className="text-blue-600 flex items-center gap-2 hover:underline"
+          className="text-brand-blue flex items-center gap-2 hover:underline"
         >
           View All
           <ArrowRight size={16} />
@@ -54,11 +54,11 @@ export default function RecentSponsors({ sponsors }: Props) {
 
             <div className="flex items-center gap-4">
 
-              <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
+<div className="w-12 h-12 rounded-full bg-brand-blue-soft flex items-center justify-center">
 
                 <Handshake
                   size={22}
-                  className="text-blue-600"
+                  className="text-brand-blue"
                 />
 
               </div>
@@ -86,10 +86,10 @@ export default function RecentSponsors({ sponsors }: Props) {
             </div>
 
             <span
-              className={`px-3 py-1 rounded-full text-xs font-semibold ${
+className={`px-3 py-1 rounded-full text-xs font-semibold ${
                 sponsor.status === 'active'
-                  ? 'bg-green-100 text-green-700'
-                  : 'bg-red-100 text-red-700'
+                  ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400'
+                  : 'bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400'
               }`}
             >
               {sponsor.status}

@@ -9,7 +9,7 @@ import {
 
 export default function ReportHero() {
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-700 via-blue-600 to-cyan-500 text-white shadow-2xl">
+<div className="hero-gradient">
 
       <div className="absolute right-0 top-0 h-80 w-80 rounded-full bg-white/10 blur-3xl"></div>
 

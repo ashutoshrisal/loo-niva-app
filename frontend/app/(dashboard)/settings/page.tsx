@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Navbar from '@/components/Navbar';
 import api from '@/lib/api';
+import { useAuth } from '@/context/AuthContext';
 
 import {
   Building2,
@@ -31,6 +32,9 @@ type Profile = {
 };
 
 export default function SettingsPage() {
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'super_admin';
+
   // ==========================================
   // PROFILE STATE
   // ==========================================
@@ -190,9 +194,14 @@ export default function SettingsPage() {
       }
     }
 
-    loadOrganization();
+if (isAdmin) {
+      loadOrganization();
+    } else {
+      setLoadingOrganization(false);
+    }
+
     loadProfile();
-  }, []);
+  }, [isAdmin]);
 
   // ==========================================
   // UPDATE ORGANIZATION FIELD
@@ -509,7 +518,7 @@ export default function SettingsPage() {
 
         {/* HERO */}
 
-        <div className="rounded-3xl bg-gradient-to-r from-indigo-700 via-blue-600 to-cyan-500 text-white p-10 shadow-xl">
+<div className="hero-gradient p-10">
 
           <p className="text-sm opacity-80 mb-2">
             ⚙️ System Settings
@@ -527,10 +536,11 @@ export default function SettingsPage() {
 
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-6">
+<div className="grid lg:grid-cols-2 gap-6">
 
-          {/* NGO INFORMATION */}
+          {/* NGO INFORMATION — SUPER ADMIN ONLY */}
 
+          {isAdmin && (
           <div className="card">
 
             <div className="flex items-center gap-3 mb-6">
@@ -666,10 +676,11 @@ export default function SettingsPage() {
 
                 </button>
 
-              </form>
+</form>
             )}
 
           </div>
+          )}
 
           {/* ACCOUNT */}
 
@@ -860,8 +871,9 @@ export default function SettingsPage() {
 
           </div>
 
-          {/* SYSTEM */}
+{/* SYSTEM — SUPER ADMIN ONLY */}
 
+          {isAdmin && (
           <div className="card">
 
             <div className="flex items-center gap-3 mb-6">
@@ -898,6 +910,7 @@ export default function SettingsPage() {
             </div>
 
           </div>
+          )}
 
         </div>
 

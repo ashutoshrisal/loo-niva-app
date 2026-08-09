@@ -21,8 +21,8 @@ export default function Button({
         items-center
         justify-center
         gap-2
-        bg-blue-600
-        hover:bg-blue-700
+bg-brand-blue
+        hover:bg-brand-blue-hover
         active:scale-95
         transition-all
         duration-200

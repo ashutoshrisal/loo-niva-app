@@ -76,54 +76,54 @@ export default function StatsCards() {
     }
   }
 
-  const cards = [
+const cards = [
     {
       title: 'Students',
       value: stats.students,
       icon: GraduationCap,
-      color: 'bg-blue-500',
+      color: 'bg-brand-blue',
     },
     {
       title: 'Beneficiaries',
       value: stats.beneficiaries,
       icon: Users,
-      color: 'bg-green-500',
+      color: 'bg-brand-green',
     },
     {
       title: 'Projects',
       value: stats.projects,
       icon: FolderKanban,
-      color: 'bg-indigo-500',
+      color: 'bg-brand-blue',
     },
     {
       title: 'Activities',
       value: stats.activities,
       icon: CalendarCheck,
-      color: 'bg-orange-500',
+      color: 'bg-slate-500',
     },
     {
       title: 'Sponsors',
       value: stats.sponsors,
       icon: Handshake,
-      color: 'bg-pink-500',
+      color: 'bg-brand-green',
     },
     {
       title: 'Schools',
       value: stats.schools,
       icon: School,
-      color: 'bg-purple-500',
+      color: 'bg-brand-blue',
     },
     {
       title: 'Budget Received',
       value: `NPR ${stats.budgetReceived.toLocaleString()}`,
       icon: Wallet,
-      color: 'bg-emerald-500',
+      color: 'bg-brand-green',
     },
     {
       title: 'Budget Utilized',
       value: `NPR ${stats.budgetUtilized.toLocaleString()}`,
       icon: TrendingUp,
-      color: 'bg-red-500',
+      color: 'bg-slate-500',
     },
   ];
 

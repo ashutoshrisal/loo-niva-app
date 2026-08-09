@@ -33,7 +33,7 @@ import {
   Tooltip,
 } from 'recharts';
 
-const COLORS = ['#4F46E5', '#EC4899', '#10B981', '#F59E0B'];
+const COLORS = ['#1E3A8A', '#0F766E', '#14B8A6', '#64748B'];
 
 type Activity = {
   id: number;
@@ -215,54 +215,54 @@ export default function ReportsPage() {
   // REPORT CARDS
   // ==========================
 
-  const cards = [
+const cards = [
     {
       title: 'Students',
       value: data.stats.students,
       icon: GraduationCap,
-      color: 'bg-blue-500',
+      color: 'bg-brand-blue',
     },
     {
       title: 'Beneficiaries',
       value: data.stats.beneficiaries,
       icon: HeartHandshake,
-      color: 'bg-pink-500',
+      color: 'bg-brand-green',
     },
     {
       title: 'Projects',
       value: data.stats.projects,
       icon: FolderKanban,
-      color: 'bg-green-500',
+      color: 'bg-brand-blue',
     },
     {
       title: 'Activities',
       value: data.stats.activities,
       icon: CalendarDays,
-      color: 'bg-orange-500',
+      color: 'bg-slate-500',
     },
     {
       title: 'Schools',
       value: data.stats.schools,
       icon: School,
-      color: 'bg-indigo-500',
+      color: 'bg-brand-blue',
     },
     {
       title: 'Sponsors',
       value: data.stats.sponsors,
       icon: Users,
-      color: 'bg-violet-500',
+      color: 'bg-brand-green',
     },
     {
       title: 'Donations',
       value: `NPR ${data.stats.donations.toLocaleString()}`,
       icon: Wallet,
-      color: 'bg-emerald-500',
+      color: 'bg-brand-green',
     },
     {
       title: 'Budget Utilized',
       value: `NPR ${data.stats.budget.toLocaleString()}`,
       icon: TrendingUp,
-      color: 'bg-red-500',
+      color: 'bg-slate-500',
     },
   ];
 
@@ -354,7 +354,7 @@ export default function ReportsPage() {
             HEADER
         ========================== */}
 
-        <div className="rounded-3xl bg-gradient-to-r from-indigo-700 to-blue-600 text-white p-8 shadow-xl">
+<div className="hero-gradient p-8">
           <h1 className="text-4xl font-bold">
             Loo Niva Organization Reports
           </h1>
@@ -373,9 +373,9 @@ export default function ReportsPage() {
               Export PDF
             </button>
 
-            <button
+<button
               onClick={downloadExcel}
-              className="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-xl font-semibold transition"
+              className="flex items-center gap-2 bg-brand-green hover:bg-brand-green-hover text-white px-5 py-3 rounded-xl font-semibold transition"
             >
               <FileSpreadsheet size={18} />
               Export Excel
@@ -476,7 +476,7 @@ export default function ReportsPage() {
 
                     <button
                       onClick={() => handleEdit(activity)}
-                      className="flex items-center gap-2 px-3 py-2 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 transition"
+className="flex items-center gap-2 px-3 py-2 rounded-lg bg-brand-blue-soft text-brand-blue hover:bg-brand-blue/10 transition"
                     >
                       <Pencil size={16} />
 

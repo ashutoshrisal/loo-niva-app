@@ -22,13 +22,13 @@ interface Props {
 }
 
 const COLORS = [
-  '#2563EB',
-  '#16A34A',
-  '#F59E0B',
-  '#DC2626',
-  '#7C3AED',
-  '#0891B2',
-  '#EA580C',
+  '#1E3A8A',
+  '#0F766E',
+  '#14B8A6',
+  '#475569',
+  '#2C4FB5',
+  '#0EA5E9',
+  '#64748B',
 ];
 
 export default function DashboardCharts({
@@ -58,9 +58,9 @@ export default function DashboardCharts({
 
             <Tooltip />
 
-            <Bar
+<Bar
               dataKey="value"
-              fill="#2563EB"
+              fill="#1E3A8A"
               radius={[8, 8, 0, 0]}
             />
           </BarChart>
@@ -121,9 +121,9 @@ export default function DashboardCharts({
 
             <Tooltip />
 
-            <Bar
+<Bar
               dataKey="value"
-              fill="#16A34A"
+              fill="#0F766E"
               radius={[8, 8, 0, 0]}
             />
           </BarChart>
@@ -149,9 +149,9 @@ export default function DashboardCharts({
 
             <Tooltip />
 
-            <Bar
+<Bar
               dataKey="value"
-              fill="#F59E0B"
+              fill="#475569"
               radius={[8, 8, 0, 0]}
             />
           </BarChart>

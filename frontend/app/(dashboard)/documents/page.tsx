@@ -245,7 +245,7 @@ export default function DocumentsPage() {
 
       <div className="p-4 md:p-8 space-y-8">
         {/* Hero */}
-        <div className="rounded-3xl bg-gradient-to-r from-indigo-700 via-blue-600 to-cyan-500 text-white p-6 md:p-10 shadow-xl">
+<div className="hero-gradient p-6 md:p-10">
           <p className="text-sm opacity-80 mb-2">📁 Document Management</p>
           <h1 className="text-3xl sm:text-4xl font-bold mb-3 break-words">Securely Store NGO Documents</h1>
           <p className="max-w-2xl text-blue-100">
@@ -305,13 +305,13 @@ export default function DocumentsPage() {
 
         {/* Loading / Empty / List */}
         {loading ? (
-          <div className="rounded-2xl bg-white p-12 text-center shadow-md">
-            <Loader2 className="mx-auto animate-spin text-indigo-600" size={32} />
+<div className="rounded-2xl bg-white p-12 text-center shadow-card">
+            <Loader2 className="mx-auto animate-spin text-brand-blue" size={32} />
             <p className="mt-4 text-gray-500">Loading documents...</p>
           </div>
         ) : documents.length === 0 ? (
-          <div className="rounded-2xl bg-white p-12 text-center shadow-md">
-            <FolderOpen className="mx-auto text-indigo-300" size={48} />
+<div className="rounded-2xl bg-white p-12 text-center shadow-card">
+            <FolderOpen className="mx-auto text-brand-blue/40" size={48} />
             <h2 className="mt-4 text-xl font-bold text-gray-800">No documents found</h2>
             <p className="mt-2 text-gray-500">
               {search || category
@@ -320,7 +320,7 @@ export default function DocumentsPage() {
             </p>
             <button
               onClick={() => setShowAdd(true)}
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 font-semibold text-white hover:bg-indigo-700"
+              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand-blue px-5 py-3 font-semibold text-white hover:bg-brand-blue-hover"
             >
               <Upload size={18} />
               Upload Document
@@ -331,10 +331,10 @@ export default function DocumentsPage() {
             {documents.map((doc) => (
               <div key={doc.id} className="card hover:shadow-xl transition-all duration-300">
                 <div className="flex justify-between items-start">
-                  <div className="w-14 h-14 rounded-2xl bg-red-100 flex items-center justify-center">
-                    <FileText className="text-red-600" size={28} />
+<div className="w-14 h-14 rounded-2xl bg-brand-blue-soft flex items-center justify-center">
+                    <FileText className="text-brand-blue" size={28} />
                   </div>
-                  <span className="badge bg-blue-100 text-blue-700">
+                  <span className="badge bg-brand-blue-soft text-brand-blue">
                     {categoryLabel(doc.category)}
                   </span>
                 </div>
@@ -352,7 +352,7 @@ export default function DocumentsPage() {
                     href={doc.file_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-blue-50 text-blue-600 hover:bg-blue-100 text-sm font-medium"
+className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-brand-blue-soft text-brand-blue hover:bg-brand-blue/10 text-sm font-medium"
                   >
                     <FileText size={16} /> View
                   </a>
@@ -400,7 +400,7 @@ export default function DocumentsPage() {
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
                   placeholder="e.g. Annual Report 2025"
-                  className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-indigo-500"
+className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15"
                   required
                 />
               </div>
@@ -410,7 +410,7 @@ export default function DocumentsPage() {
                 <select
                   value={form.category}
                   onChange={(e) => setForm({ ...form, category: e.target.value })}
-                  className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-indigo-500"
+className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/15"
                 >
                   {CATEGORIES.map((c) => (
                     <option key={c} value={c}>
@@ -427,7 +427,7 @@ export default function DocumentsPage() {
                     type="file"
                     accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx,application/pdf,image/jpeg,image/png,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
                     onChange={handleFileChange}
-                    className="block w-full text-sm text-gray-600 file:mr-4 file:rounded-xl file:border-0 file:bg-indigo-600 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-indigo-700"
+className="block w-full text-sm text-gray-600 file:mr-4 file:rounded-xl file:border-0 file:bg-brand-blue file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-brand-blue-hover"
                   />
                   <p className="mt-2 text-xs text-gray-500">
                     PDF, JPG, PNG, DOC/DOCX, XLS/XLSX — max 25MB
@@ -437,7 +437,7 @@ export default function DocumentsPage() {
                     <div className="mt-3 rounded-xl bg-gray-50 p-3">
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2 overflow-hidden">
-                          <FileText size={16} className="shrink-0 text-indigo-600" />
+<FileText size={16} className="shrink-0 text-brand-blue" />
                           <span className="truncate text-sm font-medium text-gray-700">
                             {selectedFile.name}
                           </span>
@@ -451,7 +451,7 @@ export default function DocumentsPage() {
                         <button
                           type="button"
                           onClick={handleUploadFile}
-                          className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-blue px-4 py-2 text-sm font-semibold text-white hover:bg-brand-blue-hover"
                         >
                           <Upload size={16} />
                           Upload
@@ -459,7 +459,7 @@ export default function DocumentsPage() {
                       )}
 
                       {uploading && (
-                        <div className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-indigo-50 px-4 py-2 text-sm font-medium text-indigo-700">
+<div className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-brand-blue-soft px-4 py-2 text-sm font-medium text-brand-blue">
                           <Loader2 className="animate-spin" size={16} />
                           Uploading...
                         </div>
@@ -502,7 +502,7 @@ export default function DocumentsPage() {
                 <button
                   type="submit"
                   disabled={adding || uploading || !form.file_url}
-                  className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+className="inline-flex items-center gap-2 rounded-xl bg-brand-blue px-5 py-3 font-semibold text-white hover:bg-brand-blue-hover disabled:opacity-50"
                 >
                   {adding ? (
                     <Loader2 className="animate-spin" size={18} />

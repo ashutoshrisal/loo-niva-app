@@ -17,13 +17,13 @@ import {
 } from 'recharts';
 
 const COLORS = [
-  '#2563EB',
-  '#16A34A',
-  '#F59E0B',
-  '#DC2626',
-  '#7C3AED',
-  '#0891B2',
-  '#EA580C',
+  '#1E3A8A',
+  '#0F766E',
+  '#14B8A6',
+  '#475569',
+  '#2C4FB5',
+  '#0EA5E9',
+  '#64748B',
 ];
 
 interface AnalyticsData {
@@ -115,7 +115,7 @@ export default function LSPAnalytics() {
               <XAxis dataKey="grade" />
               <YAxis allowDecimals={false} />
               <Tooltip />
-              <Bar dataKey="count" fill="#2563EB" radius={[8, 8, 0, 0]} />
+<Bar dataKey="count" fill="#1E3A8A" radius={[8, 8, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         )}
@@ -162,7 +162,7 @@ export default function LSPAnalytics() {
               <XAxis dataKey="name" />
               <YAxis allowDecimals={false} />
               <Tooltip />
-              <Bar dataKey="count" fill="#16A34A" radius={[8, 8, 0, 0]} />
+<Bar dataKey="count" fill="#0F766E" radius={[8, 8, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         )}

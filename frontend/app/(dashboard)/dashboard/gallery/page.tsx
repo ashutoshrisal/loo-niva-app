@@ -11,7 +11,17 @@ import {
   Video,
   X,
   Upload,
+  FileImage,
 } from 'lucide-react';
+
+const ACCEPTED_IMAGE_TYPES = [
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+];
+
+const MAX_IMAGE_SIZE_MB = 5;
+const MAX_IMAGE_SIZE_BYTES = MAX_IMAGE_SIZE_MB * 1024 * 1024;
 
 type GalleryItem = {
   id: string;
@@ -31,9 +41,14 @@ export default function GalleryPage() {
   const [showAdd, setShowAdd] = useState(false);
   const [adding, setAdding] = useState(false);
 
-  const [fileUrl, setFileUrl] = useState('');
+const [fileUrl, setFileUrl] = useState('');
   const [caption, setCaption] = useState('');
   const [newMediaType, setNewMediaType] = useState('image');
+
+  // Uploaded file state (device picker)
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState('');
+  const [uploading, setUploading] = useState(false);
 
   const [error, setError] = useState('');
 
@@ -71,22 +86,95 @@ export default function GalleryPage() {
     loadGallery();
   }, [search, mediaType]);
 
-  async function handleAdd() {
-    if (!fileUrl.trim()) {
-      setError('Image or video URL is required.');
+// Validate and select an image file from the device.
+  function handleFileSelect(file: File | undefined) {
+    if (!file) return;
+
+    // Validate file type
+    if (!ACCEPTED_IMAGE_TYPES.includes(file.type)) {
+      setError('Invalid file type. Please choose a JPG, PNG or WebP image.');
       return;
+    }
+
+    // Validate file size (max 5MB on the client; backend also enforces limits)
+    if (file.size > MAX_IMAGE_SIZE_BYTES) {
+      setError(`Image is too large. Maximum size is ${MAX_IMAGE_SIZE_MB}MB.`);
+      return;
+    }
+
+    // Clear any previous preview object URL
+    if (previewUrl) {
+      window.URL.revokeObjectURL(previewUrl);
+    }
+
+    setSelectedFile(file);
+    setPreviewUrl(window.URL.createObjectURL(file));
+    setError('');
+  }
+
+  function clearSelectedFile() {
+    if (previewUrl) {
+      window.URL.revokeObjectURL(previewUrl);
+    }
+    setSelectedFile(null);
+    setPreviewUrl('');
+    setFileUrl('');
+  }
+
+  async function handleAdd() {
+    // For videos, only a URL is supported.
+    if (newMediaType === 'video') {
+      if (!fileUrl.trim()) {
+        setError('Video URL is required.');
+        return;
+      }
+    } else {
+      // For images: require either an uploaded file OR a URL.
+      if (!selectedFile && !fileUrl.trim()) {
+        setError('Please upload an image from your device or provide an image URL.');
+        return;
+      }
     }
 
     try {
       setAdding(true);
       setError('');
 
+      let finalUrl = fileUrl.trim();
+
+      // If a file was selected, upload it to Cloudinary via the existing
+      // backend upload endpoint to get a permanent, accessible URL.
+      if (selectedFile) {
+        setUploading(true);
+
+const formData = new FormData();
+        formData.append('file', selectedFile);
+
+        // Do NOT manually set Content-Type when sending FormData — let the
+        // browser/axios set it with the required multipart boundary so multer
+        // can parse the file on the backend.
+        const uploadRes = await api.post('/upload', formData);
+
+        finalUrl = uploadRes.data?.data?.url || '';
+        setUploading(false);
+
+        if (!finalUrl) {
+          throw new Error('Upload failed. No URL returned.');
+        }
+      }
+
       await api.post('/gallery', {
         media_type: newMediaType,
-        file_url: fileUrl.trim(),
+        file_url: finalUrl,
         caption: caption.trim() || null,
       });
 
+      // Reset the form
+      if (previewUrl) {
+        window.URL.revokeObjectURL(previewUrl);
+      }
+      setSelectedFile(null);
+      setPreviewUrl('');
       setFileUrl('');
       setCaption('');
       setNewMediaType('image');
@@ -102,6 +190,7 @@ export default function GalleryPage() {
       );
     } finally {
       setAdding(false);
+      setUploading(false);
     }
   }
 
@@ -136,7 +225,7 @@ export default function GalleryPage() {
 
         {/* HERO */}
 
-        <div className="rounded-3xl bg-gradient-to-r from-indigo-700 via-blue-600 to-cyan-500 p-8 text-white shadow-xl">
+<div className="hero-gradient p-8">
 
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
 
@@ -396,9 +485,12 @@ export default function GalleryPage() {
 
               </div>
 
-              <button
+<button
                 type="button"
-                onClick={() => setShowAdd(false)}
+                onClick={() => {
+                  clearSelectedFile();
+                  setShowAdd(false);
+                }}
                 className="rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-700"
               >
                 <X size={22} />
@@ -418,11 +510,15 @@ export default function GalleryPage() {
                   Media Type
                 </label>
 
-                <select
+<select
                   value={newMediaType}
-                  onChange={(e) =>
-                    setNewMediaType(e.target.value)
-                  }
+                  onChange={(e) => {
+                    setNewMediaType(e.target.value);
+                    // Clear any selected file when switching to video.
+                    if (e.target.value === 'video') {
+                      clearSelectedFile();
+                    }
+                  }}
                   className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                 >
                   <option value="image">
@@ -436,14 +532,101 @@ export default function GalleryPage() {
 
               </div>
 
-              {/* URL */}
+{/* IMAGE UPLOAD (device) — image type only */}
+
+              {newMediaType === 'image' && (
+
+                <div>
+
+                  <label className="mb-2 block text-sm font-medium text-gray-700">
+                    Upload Image
+                  </label>
+
+                  {previewUrl ? (
+
+                    <div className="relative overflow-hidden rounded-xl border border-gray-200">
+
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={previewUrl}
+                        alt="Preview"
+                        className="h-48 w-full object-cover"
+                      />
+
+                      <div className="absolute bottom-2 right-2 flex gap-2">
+
+                        <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-white/90 px-3 py-2 text-xs font-semibold text-gray-700 shadow hover:bg-white">
+
+                          <FileImage size={14} />
+
+                          Replace
+
+                          <input
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp"
+                            className="hidden"
+                            onChange={(e) =>
+                              handleFileSelect(e.target.files?.[0])
+                            }
+                          />
+
+                        </label>
+
+                        <button
+                          type="button"
+                          onClick={clearSelectedFile}
+                          className="inline-flex items-center gap-1 rounded-lg bg-red-600 px-3 py-2 text-xs font-semibold text-white shadow hover:bg-red-700"
+                        >
+                          <X size={14} />
+                          Remove
+                        </button>
+
+                      </div>
+
+                    </div>
+
+                  ) : (
+
+                    <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-gray-300 bg-gray-50 px-4 py-8 text-center transition hover:border-indigo-400 hover:bg-indigo-50">
+
+                      <Upload
+                        size={26}
+                        className="text-gray-400"
+                      />
+
+                      <span className="text-sm font-medium text-gray-700">
+                        Tap to upload from device
+                      </span>
+
+                      <span className="text-xs text-gray-400">
+                        JPG, PNG or WebP · max {MAX_IMAGE_SIZE_MB}MB
+                      </span>
+
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        className="hidden"
+                        onChange={(e) =>
+                          handleFileSelect(e.target.files?.[0])
+                        }
+                      />
+
+                    </label>
+
+                  )}
+
+                </div>
+
+              )}
+
+              {/* URL (image alternative or video) */}
 
               <div>
 
                 <label className="mb-2 block text-sm font-medium text-gray-700">
                   {newMediaType === 'video'
                     ? 'Video URL'
-                    : 'Image URL'}
+                    : 'Image URL  (optional — alternative to uploading)'}
                 </label>
 
                 <input
@@ -488,24 +671,29 @@ export default function GalleryPage() {
 
             <div className="mt-7 flex justify-end gap-3">
 
-              <button
+<button
                 type="button"
-                onClick={() => setShowAdd(false)}
+                onClick={() => {
+                  clearSelectedFile();
+                  setShowAdd(false);
+                }}
                 className="rounded-xl border border-gray-200 px-5 py-3 font-semibold text-gray-700 hover:bg-gray-50"
               >
                 Cancel
               </button>
 
-              <button
+<button
                 type="button"
-                disabled={adding}
+                disabled={adding || uploading}
                 onClick={handleAdd}
                 className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
               >
 
                 <Upload size={18} />
 
-                {adding
+                {uploading
+                  ? 'Uploading...'
+                  : adding
                   ? 'Adding...'
                   : 'Add Media'}
 

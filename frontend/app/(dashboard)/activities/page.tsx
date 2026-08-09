@@ -172,7 +172,7 @@ await load();
       <Navbar title="Activities" />
       <div className="p-4 md:p-8 space-y-6">
         {/* HERO */}
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-violet-700 via-indigo-600 to-blue-500 p-8 text-white shadow-xl">
+<div className="hero-gradient p-8">
           <div className="absolute right-0 top-0 h-48 w-48 rounded-full bg-white/10 blur-3xl" />
           <div className="relative z-10">
             <p className="text-white/80 text-lg">📅 Activity Management</p>
@@ -222,7 +222,7 @@ await load();
                   duration-300
                   hover:-translate-y-2
                   hover:shadow-2xl
-                  hover:border-violet-300
+hover:border-brand-blue/40
                   cursor-pointer
                 "
               >
@@ -230,38 +230,38 @@ await load();
                   <div>
                     <h3 className="text-xl font-bold text-gray-800">{a.title}</h3>
                     <div className="mt-2">
-  <span className="inline-block rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-700">
+<span className="inline-block rounded-full bg-brand-blue-soft px-3 py-1 text-xs font-semibold text-brand-blue">
     {a.activity_type}
   </span>
 </div>
                     {a.description && <p className="mt-2 text-gray-500">{a.description}</p>}
                   </div>
-                  <span className="badge bg-violet-100 text-violet-700">Activity</span>
+<span className="badge bg-brand-green-soft text-brand-green">Activity</span>
                 </div>
 
                 <div className="mt-6 grid md:grid-cols-3 gap-4 text-sm">
                   {a.venue && (
                     <div className="flex items-center gap-2 text-gray-600">
-                      <MapPin size={16} className="text-violet-600" />
+<MapPin size={16} className="text-brand-blue" />
                       {a.venue}
                     </div>
                   )}
 
                   
                   <div className="flex items-center gap-2 text-gray-600">
-                    <CalendarDays size={16} className="text-blue-600" />
+<CalendarDays size={16} className="text-brand-green" />
                     {formatDate(a.activity_date)}
                   </div>
                 </div>
 
                 {a.project_title && (
-                  <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-2 text-sm font-medium text-blue-700">
+<div className="mt-5 inline-flex items-center gap-2 rounded-full bg-brand-blue-soft px-4 py-2 text-sm font-medium text-brand-blue">
                     <FolderKanban size={15} />
                     {a.project_title}
                   </div>
                 )} 
 {a.budget && (
-  <div className="mt-3 text-green-700 font-semibold">
+<div className="mt-3 text-brand-green font-semibold">
     Budget: NPR {Number(a.budget).toLocaleString()}
   </div>
 )}

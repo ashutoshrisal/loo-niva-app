@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 
-const { authenticate } = require('../middleware/auth');
+const { authenticate, authorize } = require('../middleware/auth');
 const { query } = require('../config/db');
 
 router.use(authenticate);
@@ -31,7 +31,11 @@ router.get('/organization', async (req, res) => {
 });
 
 // UPDATE organization settings
-router.put('/organization', async (req, res) => {
+// Only Super Admin can modify official NGO information.
+router.put(
+  '/organization',
+  authorize('super_admin'),
+  async (req, res) => {
   try {
     const {
       organization_name,

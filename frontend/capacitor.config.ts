@@ -6,9 +6,8 @@ const config: CapacitorConfig = {
   webDir: '.next',
 
   server: {
-    url: 'http://192.168.1.17:3000',
-    cleartext: true
-  }
+    url: 'https://loo-niva-app-eidi.vercel.app',
+  },
 };
 
 export default config;

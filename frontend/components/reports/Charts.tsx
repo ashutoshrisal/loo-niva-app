@@ -17,11 +17,11 @@ import {
 } from 'recharts';
 
 const COLORS = [
-  '#2563eb',
-  '#10b981',
-  '#f59e0b',
-  '#ef4444',
-  '#8b5cf6',
+  '#1E3A8A',
+  '#0F766E',
+  '#14B8A6',
+  '#475569',
+  '#2C4FB5',
 ];
 
 export default function Charts() {
@@ -164,7 +164,7 @@ export default function Charts() {
             <Bar
               dataKey="total"
               radius={[8, 8, 0, 0]}
-              fill="#2563eb"
+fill="#1E3A8A"
             />
 
           </BarChart>

@@ -41,7 +41,7 @@ export default function BeneficiariesPage() {
 
         {/* Hero */}
 
-        <div className="rounded-3xl bg-gradient-to-r from-emerald-700 via-green-600 to-teal-500 text-white p-8 shadow-xl">
+<div className="hero-gradient p-8">
 
           <p className="text-white/80 text-lg">
             👨‍👩‍👧 Beneficiary Management
@@ -78,9 +78,9 @@ export default function BeneficiariesPage() {
 
           </div>
 
-          <Link
+<Link
             href="/beneficiaries/add"
-            className="bg-green-600 hover:bg-green-700 text-white rounded-xl px-6 py-3 flex items-center gap-2"
+            className="bg-brand-green hover:bg-brand-green-hover text-white rounded-xl px-6 py-3 flex items-center gap-2"
           >
             <Plus size={18}/>
             Add Beneficiary
@@ -113,9 +113,9 @@ export default function BeneficiariesPage() {
 
                 <div className="flex items-center gap-4">
 
-                  <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center">
+<div className="w-16 h-16 rounded-full bg-brand-green-soft flex items-center justify-center">
 
-                    <Users className="text-green-600"/>
+                    <Users className="text-brand-green"/>
 
                   </div>
 
@@ -155,7 +155,7 @@ export default function BeneficiariesPage() {
 
                 <div className="mt-6">
 
-                  <span className="px-4 py-1 rounded-full bg-green-100 text-green-700 text-sm">
+<span className="px-4 py-1 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400 text-sm">
 
                     {b.status}
 

@@ -293,7 +293,7 @@ export default function UsersPage() {
       <Navbar title="User Management" />
       <div className="p-4 md:p-8 space-y-6">
         {/* HERO */}
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-700 via-blue-600 to-cyan-500 p-8 text-white shadow-xl">
+<div className="hero-gradient p-8">
           <div className="absolute right-0 top-0 h-48 w-48 rounded-full bg-white/10 blur-3xl" />
           <div className="relative z-10">
             <p className="text-white/80 text-lg">👥 Administration</p>
@@ -396,8 +396,8 @@ export default function UsersPage() {
                       {/* USER */}
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center">
-                            <Users size={18} className="text-indigo-600" />
+<div className="w-10 h-10 rounded-full bg-brand-blue-soft flex items-center justify-center">
+                            <Users size={18} className="text-brand-blue" />
                           </div>
                           <div>
                             <p className="font-semibold">{u.full_name}</p>
@@ -411,7 +411,7 @@ export default function UsersPage() {
 
                       {/* ROLE */}
                       <td className="px-6 py-4">
-                        <span className="badge bg-indigo-50 text-indigo-700">
+<span className="badge bg-brand-blue-soft text-brand-blue">
                           <ShieldCheck size={15} />
                           {u.role}
                         </span>
@@ -460,7 +460,7 @@ export default function UsersPage() {
                             type="button"
                             title="Edit user"
                             onClick={() => openEditModal(u)}
-                            className="p-2 rounded-lg text-blue-600 hover:bg-blue-50"
+className="p-2 rounded-lg text-brand-blue hover:bg-brand-blue-soft"
                           >
                             <Pencil size={18} />
                           </button>
@@ -645,8 +645,8 @@ export default function UsersPage() {
             </div>
 
             <div className="flex items-center gap-4 mb-6">
-              <div className="w-14 h-14 rounded-full bg-indigo-100 flex items-center justify-center">
-                <Users size={26} className="text-indigo-600" />
+<div className="w-14 h-14 rounded-full bg-brand-blue-soft flex items-center justify-center">
+                <Users size={26} className="text-brand-blue" />
               </div>
               <div>
                 <p className="text-xl font-bold">{viewUser.full_name}</p>

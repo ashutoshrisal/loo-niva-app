@@ -5,45 +5,168 @@
 
 :root {
   --brand-blue: #1E3A8A;
-  --brand-green: #16A34A;
+  --brand-blue-hover: #172E6E;
+  --brand-blue-light: #2C4FB5;
+  --brand-green: #0F766E;
+  --brand-green-hover: #0B5F58;
+  --brand-green-light: #14B8A6;
+
+  /* Light-mode tokens */
+  --surface: #ffffff;
+  --surface-hover: #f8fafc;
+  --surface-muted: #f1f5f9;
+  --edge: #e2e8f0;
+  --edge-strong: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+}
+
+.dark {
+  /* Dark-mode tokens — proper dark slate/navy theme, not an inversion */
+  --surface: #0f172a;
+  --surface-hover: #1e293b;
+  --surface-muted: #1e293b;
+  --edge: #334155;
+  --edge-strong: #475569;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
 }
 
 html, body {
-  @apply bg-gray-50 text-gray-800 antialiased;
+  @apply bg-slate-100 text-slate-800 antialiased;
 }
 
 .dark html, .dark body {
-  @apply bg-gray-950 text-gray-100;
+  @apply bg-slate-950 text-slate-100;
 }
 
+/* Card surface — professional, subtle border, restrained shadow */
 .card {
-  @apply bg-white/90
-         backdrop-blur-xl
-         rounded-3xl
-         shadow-lg
+  @apply bg-white dark:bg-slate-900/70
+         rounded-2xl
+         shadow-card
          border
-         border-gray-100
+         border-slate-200 dark:border-slate-800
          p-6;
 }
 
-/* Primary button used throughout the dashboard */
+/* Primary button — deep professional navy */
 .btn-primary {
   @apply inline-flex items-center justify-center gap-2
-         rounded-xl bg-blue-600 px-5 py-3
-         font-semibold text-white shadow-lg
-         transition hover:bg-blue-700
+         rounded-xl bg-[#1E3A8A] px-5 py-3
+         font-semibold text-white shadow-sm
+         transition hover:bg-[#172E6E]
+         active:scale-95 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+/* Secondary action button — emerald accent */
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2
+         rounded-xl bg-[#0F766E] px-5 py-3
+         font-semibold text-white shadow-sm
+         transition hover:bg-[#0B5F58]
+         active:scale-95 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+/* Subtle ghost button */
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2
+         rounded-xl border border-slate-200 dark:border-slate-700
+         bg-white dark:bg-slate-900 px-5 py-3
+         font-semibold text-slate-700 dark:text-slate-200
+         shadow-sm transition hover:bg-slate-50 dark:hover:bg-slate-800
+         active:scale-95 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+/* Danger button */
+.btn-danger {
+  @apply inline-flex items-center justify-center gap-2
+         rounded-xl bg-red-600 px-5 py-3
+         font-semibold text-white shadow-sm
+         transition hover:bg-red-700
+         active:scale-95 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+/* Success button */
+.btn-success {
+  @apply inline-flex items-center justify-center gap-2
+         rounded-xl bg-emerald-600 px-5 py-3
+         font-semibold text-white shadow-sm
+         transition hover:bg-emerald-700
          active:scale-95 disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 /* Form input field used throughout the dashboard */
 .input-field {
-  @apply w-full rounded-xl border border-gray-200 px-4 py-3
-         text-gray-800 outline-none transition
-         focus:border-blue-500 focus:ring-2 focus:ring-blue-100;
+  @apply w-full rounded-xl border border-slate-200 dark:border-slate-700 px-4 py-3
+         bg-white dark:bg-slate-900
+         text-slate-800 dark:text-slate-100 outline-none transition
+         placeholder:text-slate-400 dark:placeholder:text-slate-500
+         focus:border-[#2C4FB5] focus:ring-2 focus:ring-[#2C4FB5]/15
+         dark:focus:border-[#3B62D6] dark:focus:ring-[#3B62D6]/20;
 }
 
 /* Small badge / pill label */
 .badge {
   @apply inline-flex items-center gap-1 rounded-full px-3 py-1
          text-xs font-semibold;
+}
+
+/* Table header */
+.table-header {
+  @apply text-left text-xs font-semibold uppercase tracking-wider
+         text-slate-500 dark:text-slate-400;
+}
+
+/* Table row hover */
+.table-row {
+  @apply border-b border-slate-100 dark:border-slate-800
+         hover:bg-slate-50 dark:hover:bg-slate-800/40 transition;
+}
+
+/* Status badge colors */
+.status-active {
+  @apply bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400;
+}
+.status-inactive {
+  @apply bg-slate-100 text-slate-600 dark:bg-slate-500/10 dark:text-slate-400;
+}
+.status-paused {
+  @apply bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400;
+}
+.status-completed {
+  @apply bg-brand-blue/10 text-brand-blue dark:bg-brand-blue/20 dark:text-blue-300;
+}
+.status-cancelled {
+  @apply bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400;
+}
+
+/* Success message */
+.alert-success {
+  @apply rounded-xl border border-emerald-200 bg-emerald-50
+         text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-400;
+}
+
+/* Error message */
+.alert-error {
+  @apply rounded-xl border border-red-200 bg-red-50
+         text-red-700 dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-400;
+}
+
+/* Info message */
+.alert-info {
+  @apply rounded-xl border border-brand-blue/15 bg-brand-blue/5
+         text-brand-blue dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-300;
+}
+
+/* Consistent professional staff hero/banner gradient — navy to emerald */
+.hero-gradient {
+  @apply relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#1E3A8A] via-[#1E3A8A] to-[#0F766E] text-white shadow-xl;
+}
+
+/* Muted soft background tile for empty states / soft emphasis */
+.soft-muted {
+  @apply bg-slate-50 dark:bg-slate-800/60 rounded-2xl border border-slate-200 dark:border-slate-800;
 }
