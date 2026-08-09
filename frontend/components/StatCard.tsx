@@ -32,19 +32,19 @@ export default function StatCard({
         };
 
 return (
-    <div
+<div
       className={`
         group
         cursor-pointer
         bg-white dark:bg-slate-900
-        rounded-3xl
-        p-6
+        rounded-2xl
+        p-5
         border
         ${colors.border}
         shadow-md
         hover:shadow-2xl
         ${colors.glow}
-        hover:-translate-y-2
+        hover:-translate-y-1
         transition-all
         duration-500
       `}
@@ -53,9 +53,9 @@ return (
 
         <div
           className={`
-            w-16
-            h-16
-            rounded-2xl
+            w-12
+            h-12
+            rounded-xl
             flex
             items-center
             justify-center
@@ -66,16 +66,16 @@ return (
             group-hover:scale-110
           `}
         >
-          <Icon className={colors.icon} size={30} />
+          <Icon className={colors.icon} size={24} />
         </div>
 
         <ArrowUpRight
-          size={20}
+          size={18}
           className="text-gray-300 group-hover:text-gray-500 transition"
         />
       </div>
 
-      <h2 className="text-4xl font-extrabold mt-6">
+      <h2 className="text-3xl font-extrabold mt-4">
 
         {typeof value === "number" ? (
           <CountUp
@@ -89,11 +89,11 @@ return (
 
       </h2>
 
-      <p className="text-gray-500 mt-2 font-medium">
+      <p className="text-gray-500 mt-1.5 font-medium">
         {label}
       </p>
 
-      <p className="text-sm text-emerald-600 mt-3 font-semibold">
+      <p className="text-sm text-emerald-600 mt-2.5 font-semibold">
         ↑ Updated today
       </p>
 
