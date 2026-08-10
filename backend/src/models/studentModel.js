@@ -11,6 +11,7 @@ async function getAllStudents() {
             s.grade,
             s.section,
             s.status,
+            s.photo_url,
             sc.name AS school
         FROM students s
         LEFT JOIN schools sc

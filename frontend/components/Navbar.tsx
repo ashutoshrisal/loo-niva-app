@@ -58,7 +58,7 @@ const notifications = [
 
           <img
             src="/logo.jpg"
-            alt="Loo Niva"
+            alt="LooNiva"
             className="hidden xs:block h-8 w-8 md:h-10 md:w-10 rounded-xl object-contain shrink-0"
           />
 

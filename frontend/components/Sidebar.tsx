@@ -76,7 +76,7 @@ return (
         <div className="w-12 h-12 rounded-xl overflow-hidden bg-white shadow-sm border border-gray-200">
           <Image
             src="/logo.jpg"
-            alt="Loo Niva Logo"
+            alt="LooNiva Logo"
             width={48}
             height={48}
             className="w-full h-full object-cover"
@@ -86,7 +86,7 @@ return (
 
         <div>
           <p className="font-bold text-brand-blue dark:text-white leading-tight text-lg">
-            Loo Niva
+            LooNiva
           </p>
           <p className="text-xs text-gray-400">
             Management System
@@ -149,7 +149,7 @@ className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium t
             <div className="w-12 h-12 rounded-xl overflow-hidden bg-white shadow-sm border border-gray-200">
               <Image
                 src="/logo.jpg"
-                alt="Loo Niva Logo"
+                alt="LooNiva Logo"
                 width={48}
                 height={48}
                 className="w-full h-full object-cover"
@@ -159,7 +159,7 @@ className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium t
 
             <div>
               <p className="font-bold text-brand-blue dark:text-white leading-tight text-lg">
-                Loo Niva
+                LooNiva
               </p>
               <p className="text-xs text-gray-400">
                 Management System

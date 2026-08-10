@@ -21,3 +21,5 @@ build/
 # OS files
 .DS_Store
 Thumbs.db
+frontend/tsconfig.tsbuildinfo
+frontend/android/app/release/

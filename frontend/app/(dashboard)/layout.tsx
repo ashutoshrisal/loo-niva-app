@@ -17,7 +17,7 @@ export default function DashboardGroupLayout({ children }: { children: React.Rea
   if (loading || !user) {
     return (
       <div className="min-h-screen flex items-center justify-center text-gray-400">
-        Loading Loo Niva...
+        Loading LooNiva...
       </div>
     );
   }

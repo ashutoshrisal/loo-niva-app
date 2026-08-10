@@ -90,6 +90,18 @@ export default function ActivitiesPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Prevent the page behind the modal from scrolling while a modal is open.
+  useEffect(() => {
+    if (showForm || deleteTarget) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [showForm, deleteTarget]);
+
   const formatDate = useMemo(
     () =>
       (value?: string | null) => {
@@ -303,13 +315,18 @@ hover:border-brand-blue/40
 
       {showForm && (
         <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
-          <form onSubmit={handleCreate} className="card w-full max-w-md">
-            <div className="flex items-center justify-between mb-4">
+          <form
+            onSubmit={handleCreate}
+            className="card w-full max-w-md max-h-[calc(100vh-2rem)] flex flex-col overflow-hidden"
+          >
+            <div className="flex items-center justify-between mb-4 shrink-0">
               <h3 className="font-semibold text-lg">Record Activity</h3>
               <button type="button" onClick={() => setShowForm(false)}>
                 <X size={20} />
               </button>
             </div>
+
+            <div className="overflow-y-auto">
 
             <label className="block text-sm font-medium mb-1.5">
 Project
@@ -349,7 +366,7 @@ Project
               onChange={(e) => setForm({ ...form, description: e.target.value })}
             />
 
-            <div className="grid grid-cols-2 gap-4 mb-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
               <div>
                 <label className="block text-sm font-medium mb-1.5">Date</label>
                 <input
@@ -389,7 +406,7 @@ onChange={(e)=>setForm({...form,activity_type:e.target.value})}
               value={form.venue}
               onChange={(e) => setForm({ ...form, venue: e.target.value })}
             />
-            <div className="grid grid-cols-2 gap-4 mb-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
 
 <div>
 
@@ -434,9 +451,13 @@ value={form.budget}
 onChange={(e)=>setForm({...form,budget:e.target.value})}
 />
 
-<button type="submit" className="btn-primary w-full" disabled={submitting}>
-              {submitting ? 'Saving...' : 'Save Activity'}
-            </button>
+            </div>
+
+            <div className="mt-4 shrink-0">
+              <button type="submit" className="btn-primary w-full" disabled={submitting}>
+                {submitting ? 'Saving...' : 'Save Activity'}
+              </button>
+            </div>
           </form>
         </div>
       )}
